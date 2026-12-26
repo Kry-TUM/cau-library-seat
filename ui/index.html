@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>中农图书馆 · 座位预约</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body class="loading">
+<header class="wrap bar" inert>
+ <div class="brand"><span class="brand-icon" data-icon="book"></span>座位预约</div>
+ <div class="tools">
+  <button id="logs" data-icon="history" class="text">运行日志</button>
+  <button id="account" data-icon="person" class="text">登录设置</button>
+ </div>
+</header>
+<main class="wrap" inert>
+ <section class="hero">
+  <div class="site" data-icon="pin">中国农业大学图书馆</div>
+  <h1>东馆一层 · 自助阅览室</h1>
+  <p>07:00 开放预约，07:01 启动定时任务。预约开始后 20 分钟内到馆签到。</p>
+  <img src="desk.svg" alt="">
+ </section>
+ <div class="grid">
+  <section class="card week">
+   <div class="heading"><h2 data-icon="week">每周计划</h2><button id="copy" data-icon="copy" class="text">复制周一时段</button></div>
+   <div class="row labels"><span>预约日</span><span>开始时间</span><span></span><span>结束时间</span></div>
+   <div id="weekdays"></div>
+  </section>
+  <div class="secondary">
+   <section class="card">
+    <div class="heading"><h2 data-icon="event">指定日期</h2><button id="newDate" class="tonal" data-icon="plus">添加日期</button></div>
+    <div id="dates"></div>
+   </section>
+   <section class="card seats">
+    <div class="heading"><h2 data-icon="seat">座位偏好</h2><button id="editSeats" class="text" data-icon="edit">编辑</button></div>
+    <p>按以下顺序选座</p>
+    <div id="chips"></div>
+    <label class="switch-row"><span>优先座位已满时，允许选同室其他空位</span><input type="checkbox" id="fallback" role="switch"></label>
+   </section>
+  </div>
+ </div>
+</main>
+<footer>
+ <div class="wrap actions">
+  <div class="status">
+    <label><input role="switch" type="checkbox" id="schedule" disabled><span>定时预约</span></label>
+    <span id="next" data-icon="schedule"><span id="nextText" aria-live="polite">正在检查定时任务…</span></span>
+  </div>
+  <div class="buttons">
+   <button id="preview" class="outline" data-icon="play" disabled>试运行</button>
+   <button id="save" class="primary" data-icon="check" disabled>保存设置</button>
+  </div>
+ </div>
+</footer>
+<dialog id="sheet" aria-labelledby="dialogTitle">
+ <div class="heading"><h2 id="dialogTitle"></h2><button class="icon" id="close" data-icon="close" aria-label="关闭"></button></div>
+ <div id="content"></div>
+ <div id="msg" role="status"></div>
+ <div id="dialogActions"></div>
+</dialog>
+<div id="snack" role="status" hidden></div>
+</body></html>
